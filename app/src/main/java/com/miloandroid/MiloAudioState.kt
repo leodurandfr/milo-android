@@ -90,6 +90,25 @@ data class MiloAudioState(
     val lockScreenControls: List<String>
         get() = if (session != null) controls else controls.filter { it in RESUME_COMMANDS }
 
+    /**
+     * La radio a sa propre table : un flux ne se met pas en pause, il
+     * s'arrête, et sa reprise relance la station. Les mêmes noms que l'app iOS.
+     */
+    val playCommand get() = if (source == "radio") "resume_playback" else "resume"
+    val pauseCommand get() = if (source == "radio") "stop" else "pause"
+
+    /** La commande qui bascule lecture et pause, si la source en offre une maintenant. */
+    val toggleCommand: String?
+        get() {
+            val controls = lockScreenControls
+            return when {
+                isPlaying && pauseCommand in controls -> pauseCommand
+                !isPlaying && playCommand in controls -> playCommand
+                "playpause" in controls -> "playpause"
+                else -> null
+            }
+        }
+
     companion object {
         val RESUME_COMMANDS = setOf("resume", "resume_playback")
 

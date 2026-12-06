@@ -373,8 +373,8 @@ class MiloPlaybackService : Service() {
 
         val controls = state.lockScreenControls
         var actions = 0L
-        if (playName(state) in controls) actions = actions or PlaybackStateCompat.ACTION_PLAY
-        if (pauseName(state) in controls) actions = actions or PlaybackStateCompat.ACTION_PAUSE
+        if (state.playCommand in controls) actions = actions or PlaybackStateCompat.ACTION_PLAY
+        if (state.pauseCommand in controls) actions = actions or PlaybackStateCompat.ACTION_PAUSE
         if ("playpause" in controls) actions = actions or PlaybackStateCompat.ACTION_PLAY_PAUSE
         if ("next" in controls) actions = actions or PlaybackStateCompat.ACTION_SKIP_TO_NEXT
         if ("prev" in controls) actions = actions or PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS
@@ -413,10 +413,10 @@ class MiloPlaybackService : Service() {
         }
         if ("prev" in controls) add(android.R.drawable.ic_media_previous, R.string.playback_previous, COMMAND_PREVIOUS)
         if (state?.isPlaying == true) {
-            if (pauseName(state) in controls || "playpause" in controls) {
+            if (state.pauseCommand in controls || "playpause" in controls) {
                 add(android.R.drawable.ic_media_pause, R.string.playback_pause, COMMAND_PAUSE)
             }
-        } else if (state != null && (playName(state) in controls || "playpause" in controls)) {
+        } else if (state != null && (state.playCommand in controls || "playpause" in controls)) {
             add(android.R.drawable.ic_media_play, R.string.playback_play, COMMAND_PLAY)
         }
         if ("next" in controls) add(android.R.drawable.ic_media_next, R.string.playback_next, COMMAND_NEXT)
@@ -442,21 +442,14 @@ class MiloPlaybackService : Service() {
 
     // MARK: - Commandes
 
-    /**
-     * La radio a sa propre table : un flux ne se met pas en pause, il s'arrête,
-     * et sa reprise relance la station. Les mêmes noms que l'app iOS.
-     */
-    private fun playName(state: MiloAudioState) = if (state.source == "radio") "resume_playback" else "resume"
-    private fun pauseName(state: MiloAudioState) = if (state.source == "radio") "stop" else "pause"
-
     private fun play() {
         val state = state ?: return
-        sendCommand(if (playName(state) in state.lockScreenControls) playName(state) else "playpause")
+        sendCommand(if (state.playCommand in state.lockScreenControls) state.playCommand else "playpause")
     }
 
     private fun pause() {
         val state = state ?: return
-        sendCommand(if (pauseName(state) in state.lockScreenControls) pauseName(state) else "playpause")
+        sendCommand(if (state.pauseCommand in state.lockScreenControls) state.pauseCommand else "playpause")
     }
 
     /** N'envoie que ce que la source accepte maintenant ; le reste serait refusé. */

@@ -96,6 +96,39 @@ object MiloApi {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** Ce que le widget lit de `GET /api/volume/state`. */
+    data class VolumeState(val volumeDb: Double, val muted: Boolean, val canControl: Boolean)
+
+    /**
+     * `null` si Milō ne répond pas. `any_volume_control` faux : aucun appareil
+     * ne passe son volume par Milō, et les boutons n'y feraient rien.
+     */
+    suspend fun volumeState(): VolumeState? = withContext(Dispatchers.IO) {
+        try {
+            val (status, text) = request("GET", "/api/volume/state", timeoutMs = 3_000)
+            if (status !in 200..299) return@withContext null
+            val data = JSONObject(text).getJSONObject("data")
+            VolumeState(
+                volumeDb = data.getDouble("global_volume_db"),
+                muted = data.optBoolean("global_mute", false),
+                canControl = data.optBoolean("any_volume_control", true),
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** L'état audio, ou `null` si Milō ne répond pas ou que l'état ne se lit pas. */
+    suspend fun audioState(): MiloAudioState? = withContext(Dispatchers.IO) {
+        try {
+            val (status, text) = request("GET", "/api/audio/state", timeoutMs = 3_000)
+            if (status in 200..299) MiloAudioState.parse(JSONObject(text)) else null
+        } catch (e: Exception) {
+            Log.w(TAG, "État audio illisible : $e")
+            null
+        }
+    }
+
     /**
      * Envoie une commande à la source qui la reçoit : `/api/audio/control/{source}`
      * s'adresse à une source précise, il n'existe pas de commande « au système ».

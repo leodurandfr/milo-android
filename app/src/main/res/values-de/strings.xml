@@ -8,4 +8,10 @@
     <string name="playback_pause">Pause</string>
     <string name="playback_next">Weiter</string>
     <string name="playback_previous">Zurück</string>
+    <string name="muted">Stumm</string>
+    <string name="volume_down">Leiser</string>
+    <string name="volume_up">Lauter</string>
+    <string name="tile_nothing_playing">Keine Wiedergabe</string>
+    <string name="tile_unavailable">Nicht verfügbar</string>
+    <string name="widget_description">Die Lautstärketasten von Milō auf dem Startbildschirm.</string>
 </resources>

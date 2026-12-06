@@ -4,4 +4,8 @@
     <color name="milo_background">#FFF7F7F7</color>
     <color name="milo_error_title">#FF767C76</color>
     <color name="milo_error_message">#FFA6ACA6</color>
+    <!-- Widget : les couleurs du widget iOS, claires puis sombres (values-night). -->
+    <color name="widget_background">#FFFFFF</color>
+    <color name="widget_button">#F7F7F7</color>
+    <color name="widget_text">#A6ACA6</color>
 </resources>

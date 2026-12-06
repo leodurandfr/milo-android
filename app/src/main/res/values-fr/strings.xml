@@ -8,4 +8,10 @@
     <string name="playback_pause">Pause</string>
     <string name="playback_next">Suivant</string>
     <string name="playback_previous">Précédent</string>
+    <string name="muted">Muet</string>
+    <string name="volume_down">Baisser le volume</string>
+    <string name="volume_up">Monter le volume</string>
+    <string name="tile_nothing_playing">Rien en lecture</string>
+    <string name="tile_unavailable">Indisponible</string>
+    <string name="widget_description">Les boutons de volume de Milō sur l\'écran d\'accueil.</string>
 </resources>

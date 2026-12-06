@@ -262,6 +262,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Milō absent : l'erreur, sans attendre une navigation qui peut traîner une minute sur `milo.local`. */
     private fun showMiloUnavailable() {
+        MiloWidget.noteReachable(this, reachable = false)
         if (isLoading && SystemClock.elapsedRealtime() - navigationStartedAt > STALE_NAVIGATION_MS) {
             webView.stopLoading()
             isLoading = false
@@ -278,6 +279,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun revealMilo() {
+        MiloWidget.noteReachable(this, reachable = true)
         isConnected = true
         volumeKeys.enabled = true
         initialErrorJob?.cancel()

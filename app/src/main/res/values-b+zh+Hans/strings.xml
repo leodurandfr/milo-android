@@ -8,4 +8,10 @@
     <string name="playback_pause">暂停</string>
     <string name="playback_next">下一首</string>
     <string name="playback_previous">上一首</string>
+    <string name="muted">静音</string>
+    <string name="volume_down">调低音量</string>
+    <string name="volume_up">调高音量</string>
+    <string name="tile_nothing_playing">未在播放</string>
+    <string name="tile_unavailable">不可用</string>
+    <string name="widget_description">主屏幕上的 Milō 音量按钮。</string>
 </resources>

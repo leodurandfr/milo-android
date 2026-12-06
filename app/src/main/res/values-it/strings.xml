@@ -8,4 +8,10 @@
     <string name="playback_pause">Pausa</string>
     <string name="playback_next">Successivo</string>
     <string name="playback_previous">Precedente</string>
+    <string name="muted">Muto</string>
+    <string name="volume_down">Abbassa il volume</string>
+    <string name="volume_up">Alza il volume</string>
+    <string name="tile_nothing_playing">Niente in riproduzione</string>
+    <string name="tile_unavailable">Non disponibile</string>
+    <string name="widget_description">I tasti del volume di Milō nella schermata Home.</string>
 </resources>

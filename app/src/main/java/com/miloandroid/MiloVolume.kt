@@ -19,6 +19,10 @@ object MiloVolume {
     private var pendingDelta = 0.0
     private var sender: Job? = null
 
+    /** Le dernier niveau que Milō a confirmé, en dB ; `null` si le dernier envoi a échoué. */
+    var lastApplied: Double? = null
+        private set
+
     /** Un cran de l'interface vers le haut (+1) ou vers le bas (−1). */
     fun step(context: Context, direction: Int) = send(direction * MiloApi.volumeStep(context))
 
@@ -37,9 +41,15 @@ object MiloVolume {
                 val chunk = pendingDelta.coerceIn(-MAX_DELTA_DB, MAX_DELTA_DB)
                 pendingDelta -= chunk
                 val applied = MiloApi.adjustVolume(chunk)
+                lastApplied = applied
                 Log.i(TAG, "Milō ${if (chunk > 0) "+" else ""}$chunk dB → ${applied ?: "échec"}")
             }
         }
+    }
+
+    /** Attend que tous les crans en cours soient partis. */
+    suspend fun awaitIdle() {
+        sender?.join()
     }
 
     private const val TAG = "MiloVolume"

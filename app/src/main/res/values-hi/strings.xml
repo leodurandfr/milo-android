@@ -8,4 +8,10 @@
     <string name="playback_pause">रोकें</string>
     <string name="playback_next">अगला</string>
     <string name="playback_previous">पिछला</string>
+    <string name="muted">म्यूट</string>
+    <string name="volume_down">आवाज़ कम करें</string>
+    <string name="volume_up">आवाज़ बढ़ाएँ</string>
+    <string name="tile_nothing_playing">कुछ नहीं चल रहा</string>
+    <string name="tile_unavailable">उपलब्ध नहीं</string>
+    <string name="widget_description">होम स्क्रीन पर Milō के वॉल्यूम बटन।</string>
 </resources>

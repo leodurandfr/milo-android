@@ -9,4 +9,10 @@
     <string name="playback_pause">Pause</string>
     <string name="playback_next">Next</string>
     <string name="playback_previous">Previous</string>
+    <string name="muted">Muted</string>
+    <string name="volume_down">Volume down</string>
+    <string name="volume_up">Volume up</string>
+    <string name="tile_nothing_playing">Nothing playing</string>
+    <string name="tile_unavailable">Unavailable</string>
+    <string name="widget_description">Milō volume buttons on your home screen.</string>
 </resources>
