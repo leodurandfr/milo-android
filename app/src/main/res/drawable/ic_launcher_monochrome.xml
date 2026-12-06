@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le « ō » de l'icône, pour les icônes à thème d'Android 13+ : le système le recolore.
+     Tiré du logo vectoriel (milo_logo_vector.xml), à la taille du « ō » de l'icône couleur. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.88"
+        android:scaleY="2.88"
+        android:translateX="-59.27"
+        android:translateY="13.45">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M39.115 9.865c1.795 0 3.273.55 4.435 1.627 1.162 1.078 1.754 2.45 1.754 4.12 0 1.668-.591 3.041-1.774 4.119-1.162 1.077-2.641 1.627-4.415 1.627-1.796 0-3.296-.529-4.458-1.606-1.162-1.077-1.753-2.472-1.753-4.14 0-1.67.591-3.042 1.753-4.12 1.162-1.077 2.662-1.627 4.458-1.627ZM39.115 11.513c-1.289 0-2.345.38-3.17 1.14-.823.761-1.225 1.754-1.225 2.959 0 1.204.402 2.196 1.226 2.957.824.76 1.88 1.14 3.169 1.14 1.267 0 2.302-.38 3.126-1.14.824-.76 1.225-1.753 1.225-2.957 0-1.205-.401-2.198-1.225-2.958-.824-.76-1.86-1.141-3.126-1.141ZM42.6 8.323h-7.014V6.802H42.6v1.521Z" />
+    </group>
+</vector>
