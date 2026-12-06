@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_unavailable_title">Milō उपलब्ध नहीं है</string>
+    <string name="error_unavailable_message">सुनिश्चित करें कि आप उसी लोकल नेटवर्क से जुड़े हैं।</string>
+</resources>

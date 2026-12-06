@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_unavailable_title">Milō 不可用</string>
+    <string name="error_unavailable_message">请确保你已连接到同一局域网。</string>
+</resources>

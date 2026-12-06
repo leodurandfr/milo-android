@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_unavailable_title">Milō non è disponibile</string>
+    <string name="error_unavailable_message">Assicurati di essere connesso alla stessa rete locale.</string>
+</resources>

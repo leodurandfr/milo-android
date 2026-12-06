@@ -1,5 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WebView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/webview"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    android:background="@color/milo_background">
+
+    <!-- Bord à bord : la page dessine elle-même sous les barres système,
+         avec env(safe-area-inset-*), comme sur iOS. -->
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@color/milo_background" />
+
+    <!-- Repli (voir `pageMissingInsets`) : les bandes sous les barres système
+         que la page ne sait pas éviter, de la couleur de la page à leur bord. -->
+    <View
+        android:id="@+id/top_strip"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="top"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/bottom_strip"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="bottom"
+        android:visibility="gone" />
+
+    <!-- Milō injoignable. Invisible au démarrage : il n'apparaît qu'après
+         2,5 s sans réponse, ou sur un verdict du sondage. -->
+    <LinearLayout
+        android:id="@+id/error_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@color/milo_background"
+        android:clickable="true"
+        android:focusable="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="40dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="86dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="64dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/milo_logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/neue_montreal_medium"
+            android:gravity="center"
+            android:text="@string/error_unavailable_title"
+            android:textColor="@color/milo_error_title"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/neue_montreal_medium"
+            android:gravity="center"
+            android:text="@string/error_unavailable_message"
+            android:textColor="@color/milo_error_message"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Posé en partant en arrière-plan, retiré quand le sondage a tranché :
+         on ne montre jamais une page peut-être périmée. -->
+    <FrameLayout
+        android:id="@+id/reconnecting_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@color/milo_background"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="86dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/milo_logo" />
+    </FrameLayout>
+</FrameLayout>
