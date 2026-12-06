@@ -31,6 +31,15 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- Milō comme appareil de sortie : son nom dans la pastille du lecteur. -->
+        <service
+            android:name=".MiloRouteProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.MediaRoute2ProviderService" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".MiloWidgetProvider"
             android:exported="false"

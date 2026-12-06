@@ -93,9 +93,15 @@ class MiloPlaybackService : Service() {
                 .build()
         )
 
-        volumeProvider = object : VolumeProviderCompat(VOLUME_CONTROL_ABSOLUTE, VOLUME_MAX, VOLUME_MAX / 2) {
+        // L'identifiant du volume est celui de la session de routage de
+        // `MiloRouteProvider` : c'est ce lien qui fait écrire « Milō » dans
+        // la pastille de sortie du lecteur.
+        volumeProvider = object : VolumeProviderCompat(
+            VOLUME_CONTROL_ABSOLUTE, VOLUME_MAX, VOLUME_MAX / 2, MiloRouteProvider.SESSION_ID,
+        ) {
             override fun onSetVolumeTo(volume: Int) {
                 currentVolume = volume
+                syncRoute()
                 scope.launch { MiloApi.setGlobalVolume(volume.toDouble() / VOLUME_MAX) }
             }
 
@@ -230,7 +236,10 @@ class MiloPlaybackService : Service() {
             }
             "volume/volume_changed" -> {
                 val volume = data.optJSONObject("state")?.optDouble("global_volume", Double.NaN) ?: return
-                if (!volume.isNaN()) volumeProvider.currentVolume = (volume * VOLUME_MAX).roundToInt().coerceIn(0, VOLUME_MAX)
+                if (!volume.isNaN()) {
+                    volumeProvider.currentVolume = (volume * VOLUME_MAX).roundToInt().coerceIn(0, VOLUME_MAX)
+                    syncRoute()
+                }
             }
         }
     }
@@ -278,6 +287,7 @@ class MiloPlaybackService : Service() {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
             )
             Log.i(TAG, "Carte ouverte")
+            syncRoute()
         } catch (e: Exception) {
             // Android refuse un premier plan demandé depuis l'arrière-plan.
             Log.w(TAG, "Carte refusée : $e")
@@ -294,9 +304,13 @@ class MiloPlaybackService : Service() {
             cardShown = false
             session.isActive = false
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            syncRoute()
         }
         stopIfIdle()
     }
+
+    /** La session de routage suit la carte et le volume. */
+    private fun syncRoute() = MiloRouteProvider.update(this, cardShown, volumeProvider.currentVolume)
 
     private fun stopIfIdle() {
         if (!appVisible.value && !cardShown) stopSelf()
@@ -475,6 +489,11 @@ class MiloPlaybackService : Service() {
 
         fun start(context: Context) {
             context.startService(Intent(context, MiloPlaybackService::class.java))
+        }
+
+        /** Met Milō en pause (la radio s'arrête), par le service qui tient la carte. */
+        fun pause(context: Context) {
+            context.startService(Intent(context, MiloPlaybackService::class.java).putExtra(EXTRA_COMMAND, COMMAND_PAUSE))
         }
 
         private const val TAG = "MiloPlayback"
