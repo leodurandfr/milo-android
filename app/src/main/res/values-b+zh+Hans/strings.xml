@@ -2,4 +2,10 @@
 <resources>
     <string name="error_unavailable_title">Milō 不可用</string>
     <string name="error_unavailable_message">请确保你已连接到同一局域网。</string>
+    <string name="playback_channel_name">正在播放</string>
+    <string name="cd_untitled_track">曲目 %d</string>
+    <string name="playback_play">播放</string>
+    <string name="playback_pause">暂停</string>
+    <string name="playback_next">下一首</string>
+    <string name="playback_previous">上一首</string>
 </resources>

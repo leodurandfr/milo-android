@@ -30,6 +30,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -122,7 +123,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webview)
         errorView = findViewById(R.id.error_view)
         reconnectingOverlay = findViewById(R.id.reconnecting_overlay)
-        volumeKeys = MiloVolumeKeys(this, lifecycleScope)
+        volumeKeys = MiloVolumeKeys(this)
 
         // Les insets ne sont pas consommés : la WebView les reçoit et les
         // expose à la page par `env(safe-area-inset-*)`.
@@ -171,12 +172,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        // Le lecteur de l'écran verrouillé ne peut ouvrir sa carte que l'app visible.
+        MiloPlaybackService.appVisible.value = true
+        MiloPlaybackService.start(this)
         handleReturnFromBackground()
         scheduleConnectivityCheck(force = true)
     }
 
     override fun onStop() {
         super.onStop()
+        MiloPlaybackService.appVisible.value = false
         connectivityJob?.cancel()
         connectivityJob = null
         backgroundedAt = SystemClock.elapsedRealtime()
@@ -446,19 +451,34 @@ class MainActivity : AppCompatActivity() {
     /** Couleur moyenne et luminance d'une zone de la fenêtre, lues sur une vignette de 8 × 2 pixels. */
     private fun sampleColor(rect: Rect, onResult: (color: Int, luminance: Double) -> Unit) {
         if (rect.isEmpty) return
+        // Fenêtre cachée (arrière-plan, écran verrouillé) : plus de surface à
+        // lire, et PixelCopy lève une exception au lieu d'échouer. La page
+        // signale pourtant ses changements — la barre de volume d'un cran
+        // donné écran verrouillé, par exemple — : on lira au retour.
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         val bitmap = Bitmap.createBitmap(8, 2, Bitmap.Config.ARGB_8888)
-        PixelCopy.request(window, rect, bitmap, { result ->
-            if (result != PixelCopy.SUCCESS) return@request
-            var red = 0; var green = 0; var blue = 0
-            for (y in 0 until bitmap.height) for (x in 0 until bitmap.width) {
-                val p = bitmap.getPixel(x, y)
-                red += Color.red(p); green += Color.green(p); blue += Color.blue(p)
-            }
-            val count = bitmap.width * bitmap.height
+        try {
+            PixelCopy.request(window, rect, bitmap, { result -> onCopied(bitmap, result, onResult) }, Handler(Looper.getMainLooper()))
+        } catch (_: IllegalArgumentException) {
+            // La surface a disparu entre le test et la copie.
             bitmap.recycle()
-            val (r, g, b) = Triple(red / count, green / count, blue / count)
-            onResult(Color.rgb(r, g, b), (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255)
-        }, Handler(Looper.getMainLooper()))
+        }
+    }
+
+    private fun onCopied(bitmap: Bitmap, result: Int, onResult: (color: Int, luminance: Double) -> Unit) {
+        if (result != PixelCopy.SUCCESS) {
+            bitmap.recycle()
+            return
+        }
+        var red = 0; var green = 0; var blue = 0
+        for (y in 0 until bitmap.height) for (x in 0 until bitmap.width) {
+            val p = bitmap.getPixel(x, y)
+            red += Color.red(p); green += Color.green(p); blue += Color.blue(p)
+        }
+        val count = bitmap.width * bitmap.height
+        bitmap.recycle()
+        val (r, g, b) = Triple(red / count, green / count, blue / count)
+        onResult(Color.rgb(r, g, b), (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255)
     }
 
     // MARK: - Animations

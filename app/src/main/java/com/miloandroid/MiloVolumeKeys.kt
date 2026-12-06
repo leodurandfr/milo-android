@@ -2,11 +2,7 @@ package com.miloandroid
 
 import android.content.Context
 import android.os.SystemClock
-import android.util.Log
 import android.view.KeyEvent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 
 /**
  * Les boutons de volume du téléphone règlent Milō, tant que son interface est
@@ -16,13 +12,11 @@ import kotlinx.coroutines.launch
  * Sur iOS, il faut détourner le volume système pour lire les appuis ; Android
  * les livre comme des touches, qu'il suffit de consommer.
  */
-class MiloVolumeKeys(private val context: Context, private val scope: CoroutineScope) {
+class MiloVolumeKeys(private val context: Context) {
 
     /** Vrai quand l'interface de Milō est affichée et que Milō répond. */
     var enabled = false
 
-    private var pendingDelta = 0.0
-    private var sender: Job? = null
     private var lastRepeatAt = 0L
 
     /** Rend vrai si l'événement a été consommé. */
@@ -45,35 +39,11 @@ class MiloVolumeKeys(private val context: Context, private val scope: CoroutineS
             lastRepeatAt = now
         }
 
-        send(direction * MiloApi.volumeStep(context))
+        MiloVolume.step(context, direction)
         return true
     }
 
-    /**
-     * Cumule les crans et ne garde qu'une requête en vol : des requêtes
-     * parallèles pouvaient arriver dans le désordre (constaté sur iOS). Ce qui
-     * s'accumule pendant l'envoi part dans la requête suivante, en une fois.
-     * Un échec n'est pas retenté : un cran perdu se rattrape d'un appui, un
-     * cran rejoué en retard surprendrait.
-     */
-    private fun send(delta: Double) {
-        pendingDelta += delta
-        if (sender?.isActive == true) return
-        sender = scope.launch {
-            while (pendingDelta != 0.0) {
-                val chunk = pendingDelta.coerceIn(-MAX_DELTA_DB, MAX_DELTA_DB)
-                pendingDelta -= chunk
-                val applied = MiloApi.adjustVolume(chunk)
-                Log.i(TAG, "Milō ${if (chunk > 0) "+" else ""}$chunk dB → ${applied ?: "échec"}")
-            }
-        }
-    }
-
     private companion object {
-        const val TAG = "MiloVolumeKeys"
         const val REPEAT_INTERVAL_MS = 150L
-
-        /** Ce que `/api/volume/adjust` accepte en une fois : déjà plus que toute la course de Milō. */
-        const val MAX_DELTA_DB = 60.0
     }
 }

@@ -2,4 +2,10 @@
 <resources>
     <string name="error_unavailable_title">Milō não está disponível</string>
     <string name="error_unavailable_message">Verifique se você está conectado à mesma rede local.</string>
+    <string name="playback_channel_name">Tocando agora</string>
+    <string name="cd_untitled_track">Faixa %d</string>
+    <string name="playback_play">Reproduzir</string>
+    <string name="playback_pause">Pausar</string>
+    <string name="playback_next">Próxima</string>
+    <string name="playback_previous">Anterior</string>
 </resources>

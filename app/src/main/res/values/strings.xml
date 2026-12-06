@@ -3,4 +3,10 @@
     <string name="app_name" translatable="false">Milō</string>
     <string name="error_unavailable_title">Milō is unavailable</string>
     <string name="error_unavailable_message">Make sure you are connected to the same local network.</string>
+    <string name="playback_channel_name">Now playing</string>
+    <string name="cd_untitled_track">Track %d</string>
+    <string name="playback_play">Play</string>
+    <string name="playback_pause">Pause</string>
+    <string name="playback_next">Next</string>
+    <string name="playback_previous">Previous</string>
 </resources>

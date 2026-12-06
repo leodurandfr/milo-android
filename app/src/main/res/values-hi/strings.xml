@@ -2,4 +2,10 @@
 <resources>
     <string name="error_unavailable_title">Milō उपलब्ध नहीं है</string>
     <string name="error_unavailable_message">सुनिश्चित करें कि आप उसी लोकल नेटवर्क से जुड़े हैं।</string>
+    <string name="playback_channel_name">अभी चल रहा है</string>
+    <string name="cd_untitled_track">ट्रैक %d</string>
+    <string name="playback_play">चलाएँ</string>
+    <string name="playback_pause">रोकें</string>
+    <string name="playback_next">अगला</string>
+    <string name="playback_previous">पिछला</string>
 </resources>
